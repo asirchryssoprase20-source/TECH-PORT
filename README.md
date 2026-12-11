@@ -103,9 +103,10 @@ Stored in `.env` (loaded by `src/config.js`). Nothing here is shown in the UI.
 | Framework | React 18 + Vite 5 (JavaScript/JSX, static SPA) |
 | Libraries | Framer Motion 11, Lucide React, plain CSS |
 | Backend | Supabase (Postgres / Auth / Storage) |
-| Hosting | GitHub Pages + Vercel (static build in `dist/`) |
+| Hosting | GitHub Pages + Vercel + Cloudflare Pages (static build in `dist/`) |
 | Live — GitHub Pages | <https://asirchryssoprase20-source.github.io/TECH-PORT/> |
 | Live — Vercel | <https://tech-port-three.vercel.app> |
+| Live — Cloudflare Pages | <https://tech-port.pages.dev> |
 
 `src/lib/supabase.js` is a tiny dependency-free Supabase REST client. Import it
 only in code that needs data; the current pages never import it, so the UI is
