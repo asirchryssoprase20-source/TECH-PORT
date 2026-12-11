@@ -99,10 +99,13 @@ Stored in `.env` (loaded by `src/config.js`). Nothing here is shown in the UI.
 | Supabase dashboard | <https://supabase.com/dashboard/project/nbwawwtwpikfyunyfpvq> |
 | Supabase project URL | `https://nbwawwtwpikfyunyfpvq.supabase.co` |
 | Supabase reference ID | `nbwawwtwpikfyunyfpvq` |
+| Supabase key | Publishable key in `.env` (`VITE_SUPABASE_ANON_KEY`) |
 | Framework | React 18 + Vite 5 (JavaScript/JSX, static SPA) |
 | Libraries | Framer Motion 11, Lucide React, plain CSS |
 | Backend | Supabase (Postgres / Auth / Storage) |
-| Hosting | GitHub Pages (static build in `dist/`) |
+| Hosting | GitHub Pages + Vercel (static build in `dist/`) |
+| Live — GitHub Pages | <https://asirchryssoprase20-source.github.io/TECH-PORT/> |
+| Live — Vercel | <https://tech-port-three.vercel.app> |
 
 `src/lib/supabase.js` is a tiny dependency-free Supabase REST client. Import it
 only in code that needs data; the current pages never import it, so the UI is
