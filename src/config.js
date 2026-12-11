@@ -8,7 +8,7 @@
 const env = import.meta.env ?? {};
 
 const GITHUB_OWNER = "asirchryssoprase20-source";
-const GITHUB_REPO = "ASIR-CHRSSO-PRASE-certificates-photos-project-projects";
+const GITHUB_REPO = "TECH-PORT";
 const SUPABASE_REF = env.VITE_SUPABASE_PROJECT_REF || "nbwawwtwpikfyunyfpvq";
 const SUPABASE_URL = env.VITE_SUPABASE_URL || `https://${SUPABASE_REF}.supabase.co`;
 

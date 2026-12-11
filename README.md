@@ -93,8 +93,9 @@ Stored in `.env` (loaded by `src/config.js`). Nothing here is shown in the UI.
 | Item | Value |
 |---|---|
 | Website folder (this PC) | `C:\Users\USER\OneDrive\Desktop\TECH-PORT-v3` |
-| GitHub repository | <https://github.com/asirchryssoprase20-source/ASIR-CHRSSO-PRASE-certificates-photos-project-projects> |
-| GitHub Pages URL | `https://asirchryssoprase20-source.github.io/ASIR-CHRSSO-PRASE-certificates-photos-project-projects/` |
+| GitHub repository | <https://github.com/asirchryssoprase20-source/TECH-PORT> |
+| GitHub Pages URL | `https://asirchryssoprase20-source.github.io/TECH-PORT/` |
+| Certificates/photos repo | <https://github.com/asirchryssoprase20-source/ASIR-CHRSSO-PRASE-certificates-photos-project-projects> |
 | Supabase dashboard | <https://supabase.com/dashboard/project/nbwawwtwpikfyunyfpvq> |
 | Supabase project URL | `https://nbwawwtwpikfyunyfpvq.supabase.co` |
 | Supabase reference ID | `nbwawwtwpikfyunyfpvq` |
