@@ -106,7 +106,7 @@ Stored in `.env` (loaded by `src/config.js`). Nothing here is shown in the UI.
 | Hosting | GitHub Pages + Vercel + Cloudflare Pages (static build in `dist/`) |
 | Live — GitHub Pages | <https://asirchryssoprase20-source.github.io/TECH-PORT/> |
 | Live — Vercel | <https://tech-port-three.vercel.app> |
-| Live — Cloudflare Pages | <https://tech-port.pages.dev> |
+| Live — Cloudflare Pages (Git) | <https://tech-port-git.pages.dev> |
 
 `src/lib/supabase.js` is a tiny dependency-free Supabase REST client. Import it
 only in code that needs data; the current pages never import it, so the UI is
