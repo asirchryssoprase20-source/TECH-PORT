@@ -105,7 +105,7 @@ Stored in `.env` (loaded by `src/config.js`). Nothing here is shown in the UI.
 | Backend | Supabase (Postgres / Auth / Storage) |
 | Hosting | GitHub Pages + Vercel + Cloudflare Pages (static build in `dist/`) |
 | Live — GitHub Pages | <https://asirchryssoprase20-source.github.io/TECH-PORT/> |
-| Live — Vercel | <https://tech-port-three.vercel.app> |
+| Live — Vercel | <https://asir-tech-port.vercel.app> |
 | Live — Cloudflare Pages (Git) | <https://tech-port.pages.dev> |
 
 `src/lib/supabase.js` is a tiny dependency-free Supabase REST client. Import it
