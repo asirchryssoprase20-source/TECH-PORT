@@ -2,6 +2,16 @@
 
 Next.js 14 (App Router) · React · TypeScript · Tailwind · Motion · GSAP · Lenis · Zod · Prisma · Supabase (PostgreSQL, Auth, Storage) · Resend · Vercel.
 
+## Live
+
+| Host | URL | What it serves |
+| --- | --- | --- |
+| **Vercel** (primary) | https://asir-tech-port.vercel.app | The full app: pages, contact form, `/admin`, certificate files |
+| Cloudflare Pages | https://tech-port.pages.dev | Redirect to Vercel (Pages cannot run a Next.js server) |
+| GitHub Pages | https://asirchryssoprase20-source.github.io/TECH-PORT/ | Redirect to Vercel (Pages cannot run a Next.js server) |
+
+Version 1 (static React + Vite) is preserved in git as tag `v1-static`.
+
 ## Run locally
 1. `npm install`
 2. Copy `.env.example` to `.env.local` and fill it in (see below).
@@ -13,7 +23,11 @@ Next.js 14 (App Router) · React · TypeScript · Tailwind · Motion · GSAP · 
 Without any env vars the public site still renders from `lib/content.ts`, and certificate PDFs stream from `seed-assets/`. The contact form, admin and uploads need the database and Supabase.
 
 ## Deploy
-1. Push to GitHub. 2. Import in Vercel. 3. Add every variable from `.env.example` (never prefix secrets with NEXT_PUBLIC_). 4. Set `NEXT_PUBLIC_SITE_URL` to your domain. 5. Deploy.
+Vercel builds every push to `main` automatically (framework: Next.js). `.github/workflows/pages.yml` publishes the redirect page to GitHub Pages; Cloudflare Pages builds the same folder (`.github/pages`) on every push. Set `NEXT_PUBLIC_SITE_URL` to the Vercel domain and add the rest of `.env.example` (never prefix secrets with `NEXT_PUBLIC_`).
+
+## Backend status
+The public site renders from `lib/content.ts` on every page, so it needs no database.
+Still missing for the database-backed features (contact form, `/admin`, uploads): `DATABASE_URL` / `DIRECT_URL` (Supabase database password), `SUPABASE_SERVICE_ROLE_KEY`, and optionally `RESEND_API_KEY`. Then run `npm run db:push`, `supabase/setup.sql`, `npm run db:seed`.
 
 ## Security model
 - `/admin` and `/api/admin/*` are blocked by `middleware.ts` and re-checked in every handler: only the Supabase user whose email equals `ADMIN_EMAIL`.
@@ -30,4 +44,3 @@ Without any env vars the public site still renders from `lib/content.ts`, and ce
 - **Phone** is hidden (Profile > Show phone publicly). **CGPA, scores, roll numbers** are not on the site.
 - **JARVIS, CHRX-01, R.I.F.T.** show marked "To be confirmed" blocks. ENIGMA has no component list yet; only parts visible in the photos and the screen text are described.
 - Portrait is cropped from your selfie to keep the phone out of frame. Swap `public/images/portrait.webp` for a plain-background photo when you have one.
-- Not installed or run here (no network in my sandbox): run `npm install && npm run build` once and send me any error.
