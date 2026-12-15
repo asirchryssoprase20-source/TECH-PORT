@@ -29,11 +29,11 @@ export default async function Home() {
         {/* HOME */}
         <section id="home" className="on-dark relative overflow-hidden bg-burgundy pt-14 text-cream">
           <Wrap>
-            <div className="grid min-h-[92vh] items-end gap-8 pb-12 pt-10 lg:grid-cols-12">
-              <div className="lg:col-span-8 lg:pb-8">
+            <div className="grid min-h-[92vh] items-center gap-8 pb-12 pt-10 min-[900px]:grid-cols-12">
+              <div className="min-[900px]:col-span-9 min-[900px]:pb-8">
                 <h1 className="font-display font-semibold leading-[0.9] tracking-tighter" aria-label={p.fullName}>
-                  <span className="mask-line text-[clamp(3.4rem,14.5vw,9.7rem)] lg:text-[clamp(3.4rem,calc(13.8vw_-_11px),9.7rem)]"><span data-line className="block">Asir MJ</span></span>
-                  <span className="mask-line text-[clamp(2.9rem,11vw,6.8rem)] lg:text-[clamp(3rem,calc(9vw_-_7px),6.8rem)]"><span data-line className="block">Chryssoprase</span></span>
+                  <span className="mask-line text-[clamp(3.4rem,calc(20vw_-_8px),11.5rem)] min-[900px]:text-[clamp(3.4rem,calc(15.3vw_-_12px),11.5rem)]"><span data-line className="block">Asir MJ</span></span>
+                  <span className="mask-line text-[clamp(2.4rem,calc(13.4vw_-_5px),7.8rem)] min-[900px]:text-[clamp(2.9rem,calc(10.2vw_-_8px),7.8rem)]"><span data-line className="block">Chryssoprase</span></span>
                 </h1>
                 <p data-hero-fade className="mt-8 max-w-xl font-serif text-3xl italic leading-tight md:text-4xl">{p.headline}</p>
                 <p data-hero-fade className="mt-5 max-w-lg leading-relaxed text-cream/85">{p.intro}</p>
@@ -42,8 +42,8 @@ export default async function Home() {
                   <a href="#about" className="border border-cream/60 px-6 py-3 transition-colors hover:bg-cream hover:text-burgundy">About me</a>
                 </div>
               </div>
-              <div data-portrait className="relative lg:col-span-4 lg:-mb-12">
-                {p.portraitUrl && <Image src={p.portraitUrl} alt="Portrait of Asir MJ Chryssoprase" width={900} height={900} priority sizes="(min-width:1024px) 33vw, 80vw" className="aspect-[4/5] w-full max-w-md object-cover object-top shadow-2xl lg:ml-auto" />}
+              <div data-portrait className="relative min-[900px]:col-span-3 min-[900px]:self-center">
+                {p.portraitUrl && <Image src={p.portraitUrl} alt="Portrait of Asir MJ Chryssoprase" width={900} height={900} priority sizes="(min-width:900px) 25vw, 80vw" className="aspect-[4/5] w-full max-w-md object-cover object-top shadow-2xl min-[900px]:ml-auto" />}
               </div>
             </div>
           </Wrap>
