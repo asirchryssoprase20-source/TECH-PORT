@@ -1,141 +1,33 @@
-# TECH PORT — Gothic Glass (React)
+# Asir MJ Chryssoprase: portfolio
 
-Personal engineering portfolio for **Asir MJ Chryssoprase**, built with React, Vite and Framer Motion.
-
-## Project structure
-
-```
-TECH-PORT-v3/
-  index.html                 Page shell, SEO and social metadata
-  package.json               Dependencies and scripts
-  vite.config.js             Build config (base "./" for GitHub Pages)
-  public/                    Files served as-is
-    assets/images/           profile.jpg, ENIGMA photos
-    assets/certificates/     Real certificate PDFs
-  src/
-    main.jsx                 Entry point
-    App.jsx                  Page layout and scroll progress
-    data.js                  ALL CONTENT: projects, skills, timeline, certificates  [EDIT HERE]
-    components/
-      Background.jsx         Aurora, particle network, cursor spotlight
-      Nav.jsx                Floating glass nav, active section, mobile menu
-      Hero.jsx               Headline sheen, identity card with 3D tilt, marquee
-      Sections.jsx           About, Projects, Skills, Experience, Certificates, Contact
-    styles/global.css        Colours (:root), glass system, animations, responsive rules
-  dist/                      Built static site (created by `npm run build`)
-```
+Next.js 14 (App Router) · React · TypeScript · Tailwind · Motion · GSAP · Lenis · Zod · Prisma · Supabase (PostgreSQL, Auth, Storage) · Resend · Vercel.
 
 ## Run locally
+1. `npm install`
+2. Copy `.env.example` to `.env.local` and fill it in (see below).
+3. `npm run db:push` (creates tables), then run `supabase/setup.sql` in the Supabase SQL editor (RLS + storage buckets).
+4. `npm run db:seed` (loads the verified content) and `npm run upload:certs` (puts the certificate PDFs in the **private** bucket).
+5. Supabase dashboard > Authentication > Users > Add user, using the same email as `ADMIN_EMAIL`.
+6. `npm run dev`. Site: http://localhost:3000, admin: http://localhost:3000/admin
 
-You need Node.js 18 or newer.
+Without any env vars the public site still renders from `lib/content.ts`, and certificate PDFs stream from `seed-assets/`. The contact form, admin and uploads need the database and Supabase.
 
-```bash
-npm install
-npm run dev
-```
-Open the address the terminal shows (usually http://localhost:5173).
+## Deploy
+1. Push to GitHub. 2. Import in Vercel. 3. Add every variable from `.env.example` (never prefix secrets with NEXT_PUBLIC_). 4. Set `NEXT_PUBLIC_SITE_URL` to your domain. 5. Deploy.
 
-## Build
+## Security model
+- `/admin` and `/api/admin/*` are blocked by `middleware.ts` and re-checked in every handler: only the Supabase user whose email equals `ADMIN_EMAIL`.
+- RLS is enabled on every table. ContactMessage has no policies. Prisma connects server-side only.
+- The `certificates` bucket is private. `/api/certificates/<slug>` serves a 60-second signed URL only if the certificate is marked public. `seed-assets/` is outside `/public`.
+- All admin and contact input is validated with Zod on the server. The contact form has a honeypot and a rate limit.
+- The service-role key is used only in server files (`lib/supabase.ts`, upload route, script).
 
-```bash
-npm run build
-```
-This creates the `dist/` folder, which is the finished static site.
-
-## Publish on GitHub Pages (recommended: GitHub Actions)
-
-1. Create a public repository, for example `TECH-PORT`, and push this project to it.
-2. Add this file as `.github/workflows/deploy.yml`:
-
-```yaml
-name: Deploy to GitHub Pages
-on:
-  push:
-    branches: [main]
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
-```
-
-3. In the repository, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-4. Push to `main`. The site will be at `https://YOUR-USERNAME.github.io/TECH-PORT/`.
-
-**Simpler alternative (no Actions):** run `npm run build`, then upload the *contents* of `dist/` to a `gh-pages` branch, and set Pages to deploy from that branch.
-
-## Infrastructure / backend details
-
-Stored in `.env` (loaded by `src/config.js`). Nothing here is shown in the UI.
-
-| Item | Value |
-|---|---|
-| Website folder (this PC) | `C:\Users\USER\OneDrive\Desktop\TECH-PORT-v3` |
-| GitHub repository | <https://github.com/asirchryssoprase20-source/TECH-PORT> |
-| GitHub Pages URL | `https://asirchryssoprase20-source.github.io/TECH-PORT/` |
-| Certificates/photos repo | <https://github.com/asirchryssoprase20-source/ASIR-CHRSSO-PRASE-certificates-photos-project-projects> |
-| Supabase dashboard | <https://supabase.com/dashboard/project/nbwawwtwpikfyunyfpvq> |
-| Supabase project URL | `https://nbwawwtwpikfyunyfpvq.supabase.co` |
-| Supabase reference ID | `nbwawwtwpikfyunyfpvq` |
-| Supabase key | Publishable key in `.env` (`VITE_SUPABASE_ANON_KEY`) |
-| Framework | React 18 + Vite 5 (JavaScript/JSX, static SPA) |
-| Libraries | Framer Motion 11, Lucide React, plain CSS |
-| Backend | Supabase (Postgres / Auth / Storage) |
-| Hosting | GitHub Pages + Vercel + Cloudflare Pages (static build in `dist/`) |
-| Live — GitHub Pages | <https://asirchryssoprase20-source.github.io/TECH-PORT/> |
-| Live — Vercel | <https://asir-tech-port.vercel.app> |
-| Live — Cloudflare Pages (Git) | <https://tech-port.pages.dev> |
-
-`src/lib/supabase.js` is a tiny dependency-free Supabase REST client. Import it
-only in code that needs data; the current pages never import it, so the UI is
-unchanged. It needs `VITE_SUPABASE_ANON_KEY` in `.env` before it can talk to
-Supabase.
-
-## Customising
-
-| What | Where |
-|---|---|
-| Colours | `:root` in `src/styles/global.css` |
-| Projects, status, tech | `projects` in `src/data.js` |
-| Skill levels | `skillGroups` in `src/data.js` (levels: Learning, Basic, Working) |
-| Timeline | `timeline` in `src/data.js` |
-| Certificates | `certificates` in `src/data.js`. Add the PDF to `public/assets/certificates/` |
-| Email, GitHub, tagline | `site` in `src/data.js` |
-| Photos | Replace files in `public/assets/images/` (keep the same names, or update `data.js`) |
-| Particle density | `COUNT` and `LINK` in `src/components/Background.jsx` |
-
-## Performance and accessibility
-
-- Particle count drops on phones, the device pixel ratio is capped, and the animation pauses when the tab is hidden.
-- `prefers-reduced-motion` turns off decorative movement, the marquee, the particles and the sheen.
-- Tilt and cursor effects only run on devices with a mouse.
-- Keyboard navigation works throughout, and the PDF preview closes with Escape.
-- Animations are GPU-friendly (transform and opacity). No heavy 3D libraries are used.
-
-## Notes
-
-- Only real certificates appear. The ISRO internship certificate is a placeholder until you supply the file.
-- Project statuses are honest: "In development" or "Prototype". Nothing is marked finished unless it is.
-- Internship department and activities are placeholders on the Experience card.
+## Content decisions to review
+- **Certificate dates**: ISRO certificate says 05.01.2026 to 19.01.2026. Your resume says 8 to 20 January. The site follows the certificate.
+- **NPTEL Python** is private by default (prints roll number, scores, photo). Flip "Public" in /admin to show it.
+- **NPTEL Introduction to IoT** is on your resume but no PDF was supplied. It is listed as "Available on request". Upload the PDF in /admin, then publish.
+- **Resume PDF** still contains the broken LinkedIn link (`...chryssoprase-undefined-34637a455`) and lists WATTWAY X. Replace `public/resume/Asir-MJ-Chryssoprase-Resume.pdf` with a corrected file (or upload via /admin Profile).
+- **Phone** is hidden (Profile > Show phone publicly). **CGPA, scores, roll numbers** are not on the site.
+- **JARVIS, CHRX-01, R.I.F.T.** show marked "To be confirmed" blocks. ENIGMA has no component list yet; only parts visible in the photos and the screen text are described.
+- Portrait is cropped from your selfie to keep the phone out of frame. Swap `public/images/portrait.webp` for a plain-background photo when you have one.
+- Not installed or run here (no network in my sandbox): run `npm install && npm run build` once and send me any error.

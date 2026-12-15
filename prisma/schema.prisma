@@ -1,0 +1,146 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum ProjectStatus {
+  COMPLETED
+  PROTOTYPE
+  IN_DEVELOPMENT
+  EARLY_CONCEPT
+}
+
+enum CertCategory {
+  INTERNSHIP
+  COURSE
+  AWARD
+}
+
+model Profile {
+  id          Int     @id @default(1)
+  fullName    String
+  headline    String
+  tagline     String
+  altTagline  String
+  intro       String
+  story       String  // paragraphs separated by blank lines
+  direction   String
+  location    String
+  email       String
+  phone       String?
+  showPhone   Boolean @default(false)
+  github      String
+  linkedin    String
+  portraitUrl String?
+  resumeUrl   String?
+  updatedAt   DateTime @updatedAt
+}
+
+model Project {
+  id        Int           @id @default(autoincrement())
+  slug      String        @unique
+  name      String
+  fullName  String?
+  status    ProjectStatus
+  tagline   String
+  summary   String
+  purpose   String?
+  tech      String[]
+  features  String[]
+  process   String?
+  future    String?
+  pending   String[]      // fields still awaiting confirmation (shown as marked placeholders)
+  achievement String?
+  position  Int           @default(0)
+  published Boolean       @default(true)
+  media     ProjectMedia[]
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  @@index([published, position])
+}
+
+model ProjectMedia {
+  id        Int     @id @default(autoincrement())
+  projectId Int
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  path      String  // "/images/x.webp" or a path in the public "media" bucket
+  alt       String
+  caption   String?
+  position  Int     @default(0)
+  @@index([projectId, position])
+}
+
+model Skill {
+  id       Int    @id @default(autoincrement())
+  category String
+  name     String
+  level    String // Fundamentals | Working knowledge | Basic familiarity | Learning
+  position Int    @default(0)
+  @@unique([category, name])
+  @@index([category, position])
+}
+
+model Education {
+  id        Int     @id @default(autoincrement())
+  title     String
+  institution String
+  period    String
+  details   String?
+  position  Int     @default(0)
+}
+
+model Experience {
+  id           Int      @id @default(autoincrement())
+  role         String
+  organization String
+  location     String?
+  startDate    DateTime
+  endDate      DateTime?
+  summary      String
+  highlights   String[]
+  certificateSlug String?
+  position     Int      @default(0)
+}
+
+model Achievement {
+  id          Int      @id @default(autoincrement())
+  title       String
+  event       String
+  organization String
+  date        DateTime
+  placement   String
+  projectSlug String?
+  description String?
+  certificateSlug String?
+  position    Int      @default(0)
+}
+
+model Certificate {
+  id         Int          @id @default(autoincrement())
+  slug       String       @unique
+  title      String
+  issuer     String
+  category   CertCategory
+  issuedOn   String       // display text exactly as shown on the document
+  details    String?      // only what is printed on the document
+  filePath   String?      // path inside the private "certificates" bucket
+  isPublic   Boolean      @default(false)
+  position   Int          @default(0)
+  @@index([isPublic, position])
+}
+
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  subject   String?
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  @@index([read, createdAt])
+}
