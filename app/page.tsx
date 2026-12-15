@@ -42,7 +42,7 @@ export default async function Home() {
                   <a href="#about" className="border border-cream/60 px-6 py-3 transition-colors hover:bg-cream hover:text-burgundy">About me</a>
                 </div>
               </div>
-              <div data-portrait className="relative min-[900px]:col-span-3 min-[900px]:self-center">
+              <div data-portrait className="relative min-[900px]:col-span-3 min-[900px]:-mr-10 min-[900px]:self-center">
                 {p.portraitUrl && <Image src={p.portraitUrl} alt="Portrait of Asir MJ Chryssoprase" width={900} height={900} priority sizes="(min-width:900px) 25vw, 80vw" className="aspect-[4/5] w-full max-w-md object-cover object-top shadow-2xl min-[900px]:ml-auto" />}
               </div>
             </div>
