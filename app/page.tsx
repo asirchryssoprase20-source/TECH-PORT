@@ -32,8 +32,8 @@ export default async function Home() {
             <div className="grid min-h-[92vh] items-end gap-8 pb-12 pt-10 lg:grid-cols-12">
               <div className="lg:col-span-8 lg:pb-8">
                 <h1 className="font-display font-semibold leading-[0.9] tracking-tighter" aria-label={p.fullName}>
-                  <span className="mask-line text-[clamp(3.4rem,13vw,10.5rem)]"><span data-line className="block">Asir MJ</span></span>
-                  <span className="mask-line text-[clamp(3rem,11.4vw,9.2rem)]"><span data-line className="block">Chryssoprase</span></span>
+                  <span className="mask-line text-[clamp(3.4rem,calc(13.8vw_-_11px),9.7rem)]"><span data-line className="block">Asir MJ</span></span>
+                  <span className="mask-line text-[clamp(3rem,calc(9vw_-_7px),6.8rem)]"><span data-line className="block">Chryssoprase</span></span>
                 </h1>
                 <p data-hero-fade className="mt-8 max-w-xl font-serif text-3xl italic leading-tight md:text-4xl">{p.headline}</p>
                 <p data-hero-fade className="mt-5 max-w-lg leading-relaxed text-cream/85">{p.intro}</p>
