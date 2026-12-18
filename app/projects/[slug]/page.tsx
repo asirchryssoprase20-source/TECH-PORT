@@ -7,6 +7,7 @@ import { statusLabel } from "@/lib/content";
 import { Photo } from "@/components/ProjectMedia";
 import Nav from "@/components/Nav";
 import BackToTop from "@/components/BackToTop";
+import EnigmaCaseStudy from "@/components/EnigmaCaseStudy";
 
 export const revalidate = 60;
 export async function generateStaticParams() { return (await getSiteData()).projects.map(p => ({ slug: p.slug })); }
@@ -22,6 +23,7 @@ export default async function ProjectPage({ params }: { params: { slug: string }
   const d = await getSiteData(); const i = d.projects.findIndex(x => x.slug === params.slug);
   if (i < 0) notFound();
   const p = d.projects[i]; const next = d.projects[(i + 1) % d.projects.length];
+  if (p.slug === "enigma") return <><Nav /><BackToTop /><EnigmaCaseStudy project={p} next={next} /></>;
   const has = (label: string) => p.pending.some(x => x.toLowerCase().startsWith(label.toLowerCase()));
   return (
     <>
