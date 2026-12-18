@@ -34,16 +34,7 @@ export const interests = [
 
 export const projects = [
   {
-    slug: "jarvis", name: "JARVIS", fullName: null as string | null, status: "COMPLETED" as Status,
-    tagline: "A personal technology project built around intelligent systems.",
-    summary: "A completed personal project connected to my interest in intelligent systems and AI.",
-    purpose: null as string | null, tech: [] as string[], features: [] as string[], process: null as string | null, future: null as string | null,
-    pending: ["Purpose", "Technologies used", "Features", "Development process", "Screenshots", "Future possibilities"],
-    achievement: null as string | null, position: 1,
-    media: [] as { path: string; alt: string; caption?: string }[],
-  },
-  {
-    slug: "enigma", name: "ENIGMA", fullName: "Li-Fi communication prototype", status: "PROTOTYPE" as Status,
+    slug: "enigma", name: "ENIGMA", fullName: "Li-Fi Communication System", status: "COMPLETED" as Status,
     tagline: "Sending a message across a gap using light.",
     summary: "An academic visible-light communication project with a transmitter circuit and a receiver circuit. It demonstrated data transmission using light.",
     purpose: "To demonstrate that a message typed on one circuit can be received by another using light as the link.",
@@ -57,8 +48,8 @@ export const projects = [
     process: "Built and presented as a working TX/RX bench setup. The photographs show the prototype as it ran.",
     future: null,
     pending: ["Confirmed component list (controller boards, light source, receiver sensor)", "Working principle in my own words", "Message encoding details"],
-    achievement: "Second Prize, EEE Innovation Demo Day, Zenith Zone, Ramco Institute of Technology, 19 September 2026",
-    position: 2,
+    achievement: "Engineers Day – 2nd Prize",
+    position: 1,
     media: [
       { path: "/images/enigma-setup.webp", alt: "ENIGMA prototype on a white board: transmitter on the left, receiver on the right, a battery and light source between them", caption: "The full ENIGMA bench setup" },
       { path: "/images/enigma-topview-2.webp", alt: "ENIGMA powered on: the transmitter screen reads ENIGMA TX MSG and the receiver screen reads ENIGMA RX READY WAITING LASER", caption: "Powered on: transmitter “ENIGMA TX MSG:” (top), receiver “ENIGMA RX READY WAITING LASER” (bottom)" },
@@ -66,29 +57,31 @@ export const projects = [
     ],
   },
   {
-    slug: "chrx-01", name: "CHRX-01", fullName: "Chrysso's High-Performance Rotorcraft X", status: "IN_DEVELOPMENT" as Status,
+    slug: "smoke", name: "SMOKE", fullName: "Personal AI Assistant", status: "COMPLETED" as Status,
+    tagline: "A personal AI assistant that runs locally.",
+    summary: "A personal assistant focused on lightweight local execution, with memory and task management, in a desktop interface.",
+    purpose: "An assistant that works offline, on modest hardware.",
+    tech: ["Python", "PySide6", "SQLite"], features: ["Local, offline operation", "Memory and task management", "Desktop interface"],
+    process: "Completed personal desktop assistant built with Python, PySide6 and SQLite.", future: null,
+    pending: ["Screenshots", "Confirmed feature list"], achievement: null, position: 2, media: [],
+  },
+  {
+    slug: "wraith", name: "WRAITH", fullName: "Experimental Hybrid Vehicle", status: "IN_DEVELOPMENT" as Status,
+    tagline: "An experimental hybrid vehicle in development.",
+    summary: "An experimental hybrid vehicle currently in development.",
+    purpose: null as string | null, tech: [] as string[], features: [] as string[], process: null as string | null, future: null as string | null,
+    pending: ["Purpose", "Technologies used", "Features", "Development process", "Screenshots", "Future possibilities"],
+    achievement: null as string | null, position: 3,
+    media: [] as { path: string; alt: string; caption?: string }[],
+  },
+  {
+    slug: "chrx-01", name: "CHRX-01", fullName: "Physical Quadcopter", status: "IN_DEVELOPMENT" as Status,
     tagline: "An experimental conventional quadcopter, still being developed.",
     summary: "An ongoing development project to understand multirotor systems, flight electronics, microcontrollers, motor systems and propulsion concepts, with simulation and performance analysis. It has not been flight-tested.",
     purpose: "To learn how a multirotor works by designing one and analysing its performance.",
     tech: [], features: [], process: "Work in progress.", future: null,
     pending: ["Which parts are hardware and which are simulation", "Technologies used", "Photos or screenshots"],
-    achievement: null, position: 3, media: [],
-  },
-  {
-    slug: "smoke", name: "SMOKE", fullName: "Lightweight offline AI assistant", status: "IN_DEVELOPMENT" as Status,
-    tagline: "A personal AI assistant that runs locally.",
-    summary: "A personal assistant focused on lightweight local execution, with memory and task management, in a desktop interface. Work in progress.",
-    purpose: "An assistant that works offline, on modest hardware.",
-    tech: ["Python", "PySide6", "SQLite"], features: ["Local, offline operation", "Memory and task management", "Desktop interface"],
-    process: "Work in progress.", future: null,
-    pending: ["Screenshots", "Confirmed feature list"], achievement: null, position: 4, media: [],
-  },
-  {
-    slug: "rift", name: "R.I.F.T.", fullName: "Rotary Impeller Flight Technology", status: "EARLY_CONCEPT" as Status,
-    tagline: "A propulsion and rotorcraft idea at the earliest stage.",
-    summary: "A future experimental propulsion and rotorcraft concept. It is an early engineering idea. It has not been built or validated.",
-    purpose: null, tech: [], features: [], process: null, future: null,
-    pending: ["Concept description", "Sketches or diagrams"], achievement: null, position: 5, media: [],
+    achievement: null, position: 4, media: [],
   },
 ];
 
