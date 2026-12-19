@@ -8,6 +8,7 @@ import { Photo } from "@/components/ProjectMedia";
 import Nav from "@/components/Nav";
 import BackToTop from "@/components/BackToTop";
 import EnigmaCaseStudy from "@/components/EnigmaCaseStudy";
+import SmokeCaseStudy from "@/components/SmokeCaseStudy";
 
 export const revalidate = 60;
 export async function generateStaticParams() { return (await getSiteData()).projects.map(p => ({ slug: p.slug })); }
@@ -24,6 +25,7 @@ export default async function ProjectPage({ params }: { params: { slug: string }
   if (i < 0) notFound();
   const p = d.projects[i]; const next = d.projects[(i + 1) % d.projects.length];
   if (p.slug === "enigma") return <><Nav /><BackToTop /><EnigmaCaseStudy project={p} next={next} /></>;
+  if (p.slug === "smoke") return <><Nav /><BackToTop /><SmokeCaseStudy project={p} next={next} /></>;
   const has = (label: string) => p.pending.some(x => x.toLowerCase().startsWith(label.toLowerCase()));
   return (
     <>
