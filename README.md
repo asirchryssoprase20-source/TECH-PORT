@@ -37,9 +37,9 @@ Still missing for the database-backed features (contact form, `/admin`, uploads)
 - The service-role key is used only in server files (`lib/supabase.ts`, upload route, script).
 
 ## Content decisions to review
-- **Certificate dates**: ISRO certificate says 05.01.2026 to 19.01.2026. Your resume says 8 to 20 January. The site follows the certificate.
+- **Certificate dates**: ISRO certificate says 05.01.2026 to 19.01.2026. The site and `RESUME.docx` now both use 5-19 January 2026.
 - **NPTEL certificates** are published in full: Python for Data Science (Jan-Feb 2025) and Introduction to Internet of Things (Jul-Oct 2026). Both documents show the roll number, scores and photograph. Run `npm run upload:certs` and update/seed the certificates table if the DB/Supabase backend is enabled later.
-- **Resume PDF** was replaced on 20 December 2026 with the PDF exported from the corrected `RESUME.docx` (correct LinkedIn link, no WATTWAY X, SMOKE listed as Completed with its current Python/PySide6/SQLite stack and features). File: `public/resume/Asir-MJ-Chryssoprase-Resume.pdf`.
+- **Resume PDF** was replaced on 20 December 2026 with the PDF exported from the corrected `RESUME.docx` (correct LinkedIn link, no WATTWAY X, SMOKE listed as Completed with its current Python/PySide6/SQLite stack and features, ISRO internship dates aligned to the certificate, NPTEL periods added, AutoCAD added under Tools). File: `public/resume/Asir-MJ-Chryssoprase-Resume.pdf`.
 - **Phone** is hidden (Profile > Show phone publicly). **CGPA, scores, roll numbers** are not on the site.
-- **JARVIS, CHRX-01, R.I.F.T.** show marked "To be confirmed" blocks. ENIGMA has no component list yet; only parts visible in the photos and the screen text are described.
+- **WRAITH, CHRX-01** show marked "To be confirmed" blocks. ENIGMA has no component list yet; only parts visible in the photos and the screen text are described.
 - Portrait is cropped from your selfie to keep the phone out of frame. Swap `public/images/portrait.webp` for a plain-background photo when you have one.
