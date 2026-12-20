@@ -150,7 +150,7 @@ export default async function Home() {
         <section id="certifications" className="bg-cream py-24">
           <Wrap>
             <H2>Certifications</H2>
-            <p className="mt-5 max-w-xl">Titles and dates are copied from the documents. Some certificates are not published online.</p>
+            <p className="mt-5 max-w-xl">Titles and dates are copied from the documents.</p>
             <ul className="mt-12 grid gap-x-12 gap-y-14 md:grid-cols-2">
               {certs.map(c => <li key={c.slug}><CertCard c={c} /></li>)}
             </ul>
