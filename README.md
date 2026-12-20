@@ -40,7 +40,7 @@ Still missing for the database-backed features (contact form, `/admin`, uploads)
 - **Certificate dates**: ISRO certificate says 05.01.2026 to 19.01.2026. Your resume says 8 to 20 January. The site follows the certificate.
 - **NPTEL Python** is private by default (prints roll number, scores, photo). Flip "Public" in /admin to show it.
 - **NPTEL Introduction to IoT** is on your resume but no PDF was supplied. It is listed as "Available on request". Upload the PDF in /admin, then publish.
-- **Resume PDF** still contains the broken LinkedIn link (`...chryssoprase-undefined-34637a455`) and lists WATTWAY X. Replace `public/resume/Asir-MJ-Chryssoprase-Resume.pdf` with a corrected file (or upload via /admin Profile).
+- **Resume PDF** was replaced on 20 December 2026 with the PDF exported from the corrected `RESUME.docx` (correct LinkedIn link, no WATTWAY X). File: `public/resume/Asir-MJ-Chryssoprase-Resume.pdf`.
 - **Phone** is hidden (Profile > Show phone publicly). **CGPA, scores, roll numbers** are not on the site.
 - **JARVIS, CHRX-01, R.I.F.T.** show marked "To be confirmed" blocks. ENIGMA has no component list yet; only parts visible in the photos and the screen text are described.
 - Portrait is cropped from your selfie to keep the phone out of frame. Swap `public/images/portrait.webp` for a plain-background photo when you have one.
